@@ -254,10 +254,15 @@ async function testMutexSerialization() {
 
 /**
  * Test 6: two operations on different keys parallelize.
- * Each fn sleeps 200ms. If they parallelize, total time is ~200ms.
+ * Both callbacks must start before either finishes.
  */
 async function testMutexParallelism() {
-  const start = Date.now();
+  const order = [];
+  const run = async key => {
+    order.push(`${key}-start`);
+    await delay(200);
+    order.push(`${key}-end`);
+  };
 
   await Promise.all([
     executeOperation({
@@ -266,7 +271,7 @@ async function testMutexParallelism() {
       operationType: "test-parallel",
       requester: game.user.id,
       timestamp: Date.now(),
-      fn: async () => { await delay(200); }
+      fn: () => run("a")
     }),
     executeOperation({
       resourceKeys: ["test:parB"],
@@ -274,19 +279,16 @@ async function testMutexParallelism() {
       operationType: "test-parallel",
       requester: game.user.id,
       timestamp: Date.now(),
-      fn: async () => { await delay(200); }
+      fn: () => run("b")
     })
   ]);
 
-  const elapsed = Date.now() - start;
-  const pass = elapsed < 380;  // should be ~200, generous upper bound
+  const pass = order.length === 4 && order.slice(0, 2).every(event => event.endsWith("-start"));
 
   return {
     name: "6. Mutex parallelism (different keys)",
     pass,
-    detail: pass
-      ? `parallelized in ${elapsed}ms`
-      : `elapsed=${elapsed}ms (expected < 380, suggesting serialization)`
+    detail: `callback order: ${order.join(",")}`
   };
 }
 

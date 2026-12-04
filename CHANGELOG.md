@@ -13,6 +13,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 _(Entries land here as work progresses; promoted to a dated version section on release.)_
 
 
+## [0.1.16] - 2026-12-03
+
+### Changed
+- Verify compatibility with Foundry VTT 14.371 and D&D 5e 6.1.2.
+
+### Verification
+- All 357 runtime checks passed in a disposable world migrated from Foundry VTT 14.370 and D&D 5e 6.0.6.
+- The mutex parallelism check now measures callback overlap directly, so transaction-log write latency does not cause a false failure.
+
+
 ## [0.1.15] - 2026-11-20
 
 ### Fixed
@@ -417,7 +427,8 @@ Initial public release. Core feature set complete through build step 18.
 - Sidebar injection stubs (pending step 4 of Build Sequence)
 
 
-[Unreleased]: https://github.com/Lipton1010/quartermaster/compare/v0.1.15...HEAD
+[Unreleased]: https://github.com/Lipton1010/quartermaster/compare/v0.1.16...HEAD
+[0.1.16]: https://github.com/Lipton1010/quartermaster/releases/tag/v0.1.16
 [0.1.15]: https://github.com/Lipton1010/quartermaster/releases/tag/v0.1.15
 [0.1.11]: https://github.com/Lipton1010/quartermaster/releases/tag/v0.1.11
 [0.1.10]: https://github.com/Lipton1010/quartermaster/releases/tag/v0.1.10
